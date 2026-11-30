@@ -9,8 +9,8 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const VERSION = "0.1.75";
-const SPEC = "vibefortress@0.1.75";
+const VERSION = "0.1.76";
+const SPEC = "vibefortress@0.1.76";
 const NODE_MISSING = '{"systemMessage":"Vibefortress needs Node 20 or newer to scan. Install it from nodejs.org, then restart the app."}';
 
 const event = process.argv[2] ?? "";
