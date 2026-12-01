@@ -1,0 +1,42 @@
+{
+  "name": "vibefortress",
+  "version": "0.1.82",
+  "description": "Security that keeps up with vibe coding: scans your project on your own machine, explains findings in plain language, and fixes them on a branch. Never blocks a commit or push.",
+  "author": {
+    "name": "Vibefortress"
+  },
+  "homepage": "https://www.vibefortress.com",
+  "repository": "https://github.com/adidahl/vibefortress-plugin",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "security",
+    "secrets",
+    "dependencies",
+    "vibe-coding"
+  ],
+  "skills": [
+    "./skills"
+  ],
+  "mcpServers": {
+    "vibefortress": {
+      "transport": "http",
+      "url": "https://www.vibefortress.com/mcp",
+      "auth": "oauth"
+    },
+    "vibefortress-local": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "vibefortress@0.1.82",
+        "mcp"
+      ]
+    }
+  },
+  "interface": {
+    "displayName": "Vibefortress",
+    "shortDescription": "Security for your AI apps",
+    "developerName": "Vibefortress",
+    "websiteURL": "https://www.vibefortress.com"
+  }
+}

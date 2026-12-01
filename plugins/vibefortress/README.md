@@ -1,16 +1,40 @@
-# Vibefortress for Claude Code
+# Vibefortress
 
 Security that keeps up with vibe coding. Vibefortress scans your project on your own computer for leaked secrets, vulnerable packages, common code mistakes and risky configuration. It explains each finding in plain language and fixes it on a new branch when you say so. It never blocks a commit or a push. The quick local check needs no account; the deep scan uses the Vibefortress service and asks you to sign in with GitHub the first time.
 
+This one repository is the plugin for every tool below: one shared set of skills, agents, hooks and settings, with a small manifest for each tool.
+
 ## Install
 
-The quick way, from a terminal. It finds the AI tools on your computer and sets Vibefortress up in each:
+One command installs the plugin in every supported tool it finds on your computer: Claude Code, Cursor, Codex, Grok Build, Kimi Code, GitHub Copilot CLI, VS Code.
+
+```
+npx plugins add adidahl/vibefortress-plugin
+```
+
+`plugins` is an open-source installer from Vercel Labs, not ours. It sends anonymous install statistics unless you switch that off: put `DISABLE_TELEMETRY=1` in front of the command. `npx plugins discover adidahl/vibefortress-plugin` only shows what it would install.
+
+Then open a project and say **check my app**.
+
+### DeepSeek Harness
+
+In the app open **Plugins**, choose **Add plugin**, paste this address, then **Install** and **Enable now**:
+
+```
+github:adidahl/vibefortress-plugin
+```
+
+Vibefortress then shows under Plugins > Installed with two parts: its three skills (`/vibefortress`, `/vibefortress-start`, `/vibefortress-nudges`) and the local scanner. The scanner runs on the app's own runtime, so you do not need Node. Local scanner only: DeepSeek Harness cannot sign in to the hosted service yet. The app's package installer may ask before it installs a package that was published very recently.
+
+### Our own installer
 
 ```
 npx vibefortress
 ```
 
-Or in Claude Code only:
+It sets up Claude Code and Codex with the same plugin, and adds the two Vibefortress connections to Cursor, VS Code, Windsurf (Devin Desktop) and Gemini CLI. It shows its plan and asks before it changes anything; `npx vibefortress --dry-run` only looks, and `npx vibefortress uninstall` removes what it added. Use it for Windsurf and Gemini CLI, which the command above does not cover.
+
+### Claude Code by hand
 
 ```
 /plugin marketplace add adidahl/vibefortress-plugin
@@ -26,17 +50,17 @@ Run `npx vibefortress --client codex`. Setup registers this repository's Codex m
 
 ## What this plugin contains, and what it downloads
 
-This repository holds the plugin's instructions for Claude (three skills and two agents: one fixes findings on a branch, one reviews the findings of a deep scan independently), its hooks and its settings. It holds one short program file, `hooks/run.mjs`, which starts the hooks; the scanner itself is not in this repository.
+This repository holds the plugin's instructions for the assistant (three skills and two agents: one fixes findings on a branch, one reviews the findings of a deep scan independently), its hooks and its settings. It holds three short program files that you can read in a minute: `plugins/vibefortress/hooks/run.mjs` starts the hooks, and `dsh/skills.js` and `dsh/scanner.js` offer the skills and start the scanner in DeepSeek Harness. The scanner itself is not in this repository.
 
 The plugin connects two servers: `vibefortress-local`, the scanner on your computer, and `vibefortress`, the hosted service at `https://www.vibefortress.com/mcp` that runs the deep scan. Your code stays on your computer: the local scanner sends the service file names, sizes, tool results with secrets masked, and package names and versions; Claude reads the code itself. You can turn either server off in `/mcp`.
 
-The scanner itself is the npm package [`vibefortress`](https://www.npmjs.com/package/vibefortress). The plugin starts it with `npx -y vibefortress@0.1.76 mcp`, always at this one exact version, and its hooks use a copy of the same version that is fetched once into the plugin's own data folder (`npm install --ignore-scripts`, no other packages). The package has no dependencies. Each release is signed, and the scanner checks its own files against that signature when it starts.
+The scanner itself is the npm package [`vibefortress`](https://www.npmjs.com/package/vibefortress). The plugin starts it with `npx -y vibefortress@0.1.82 mcp`, always at this one exact version (in DeepSeek Harness the app installs that same version beside the plugin and starts it directly), and its hooks use a copy of the same version that is fetched once into the plugin's own data folder (`npm install --ignore-scripts`, no other packages). The package has no dependencies. Each release is signed, and the scanner checks its own files against that signature when it starts.
 
 On first use the scanner downloads three open-source tools (gitleaks, OSV-Scanner, Opengrep) and checks each against a fixed SHA-256 value before running it.
 
 What leaves your computer, besides the hosted service above: the package names and exact versions of your project are looked up in the public OSV vulnerability database (osv.dev); the push warning asks GitHub whether the repository you push to is public (the owner and repository name only, through your own `gh` login or one anonymous request); the first-use downloads above and the one-time download of the pinned `vibefortress` package from npm. Nothing else is sent to any other service.
 
-Needs Node 20 or newer on your PATH.
+Needs Node 20 or newer on your PATH (not in DeepSeek Harness).
 
 ## What the hooks do
 
@@ -57,4 +81,4 @@ What the plugin and the hosted service handle, how long, and who to ask: [vibefo
 
 ## Licence
 
-Proprietary, all rights reserved. See [LICENSE](LICENSE). Vibefortress is an independent product and is not made by Anthropic.
+Proprietary, all rights reserved. See [LICENSE](LICENSE). Vibefortress is an independent product and is not made by Anthropic, OpenAI, DeepSeek, Vercel or any other tool maker named here.

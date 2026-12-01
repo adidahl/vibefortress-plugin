@@ -1,0 +1,6 @@
+# Vibefortress in DeepSeek Harness: two rows, the skills and the local scanner.
+- insert:
+    - id: vibefortress-skills
+      name: 'vibefortress-plugin/skills'
+    - id: vibefortress-scanner
+      name: 'vibefortress-plugin/scanner'

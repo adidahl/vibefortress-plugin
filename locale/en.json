@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Vibefortress",
+    "description": "Security checks for apps you build with AI. Scans your project on this computer for leaked secrets, vulnerable packages and common mistakes, and helps the assistant explain the findings in plain language and fix them on a branch. Start with: check my app. Your code never leaves this computer; the hosted service is not connected here.",
+    "detail": "dsh/DETAIL.md"
+  }
+}

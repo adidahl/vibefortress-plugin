@@ -1,0 +1,55 @@
+{
+  "name": "vibefortress-plugin",
+  "version": "0.1.82",
+  "description": "Vibefortress for DeepSeek Harness: security checks for apps built with AI, on your own computer.",
+  "type": "module",
+  "exports": {
+    "./skills": "./dsh/skills.js",
+    "./scanner": "./dsh/scanner.js",
+    "./skills/locale/*.json": "./dsh/locale/skills/*.json",
+    "./scanner/locale/*.json": "./dsh/locale/scanner/*.json",
+    "./skills/icon": "./plugins/vibefortress/assets/icon.png",
+    "./scanner/icon": "./plugins/vibefortress/assets/icon.png",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./plugins/vibefortress/assets/icon.png",
+    "./package.json": "./package.json"
+  },
+  "icon": "./plugins/vibefortress/assets/icon.png",
+  "files": [
+    "cordis.patch.yml",
+    "dsh",
+    "locale",
+    "plugins/vibefortress/skills",
+    "plugins/vibefortress/assets/icon.png",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "dependencies": {
+    "vibefortress": "0.1.82"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Vibefortress",
+  "homepage": "https://www.vibefortress.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adidahl/vibefortress-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adidahl/vibefortress-plugin/issues"
+  },
+  "keywords": [
+    "security",
+    "deepseek-harness",
+    "dsh-plugin",
+    "mcp",
+    "skills",
+    "secrets",
+    "vibe-coding"
+  ]
+}
