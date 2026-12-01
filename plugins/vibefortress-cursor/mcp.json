@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "vibefortress": {
+      "type": "http",
+      "url": "https://www.vibefortress.com/mcp"
+    },
+    "vibefortress-local": {
+      "command": "/bin/sh",
+      "args": [
+        "${CURSOR_PLUGIN_ROOT}/mcp/run.sh"
+      ]
+    }
+  }
+}

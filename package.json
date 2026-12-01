@@ -1,6 +1,6 @@
 {
   "name": "vibefortress-plugin",
-  "version": "0.1.82",
+  "version": "0.1.85",
   "description": "Vibefortress for DeepSeek Harness: security checks for apps built with AI, on your own computer.",
   "type": "module",
   "exports": {
@@ -26,7 +26,7 @@
     "NOTICE"
   ],
   "dependencies": {
-    "vibefortress": "0.1.82"
+    "vibefortress": "0.1.85"
   },
   "dsh": {
     "bundle": {

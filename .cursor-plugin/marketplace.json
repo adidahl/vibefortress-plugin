@@ -1,0 +1,16 @@
+{
+  "name": "vibefortress",
+  "owner": {
+    "name": "Vibefortress"
+  },
+  "metadata": {
+    "description": "Vibefortress: security checks for apps built with AI, on your own computer."
+  },
+  "plugins": [
+    {
+      "name": "vibefortress",
+      "source": "plugins/vibefortress-cursor",
+      "description": "Security that keeps up with vibe coding: scans your project on your own machine, explains findings in plain language, and fixes them on a branch. Never blocks a commit or push."
+    }
+  ]
+}
