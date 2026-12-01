@@ -6,7 +6,7 @@ This one repository is the plugin for every tool below: one shared set of skills
 
 ## Install
 
-One command installs the plugin in every supported tool it finds on your computer: Claude Code, Codex, Grok Build, Kimi Code, GitHub Copilot CLI, VS Code.
+One command installs the plugin in every supported tool it finds on your computer: Claude Code, Codex, Grok Build CLI, Kimi Code, GitHub Copilot CLI, VS Code.
 
 ```
 npx plugins add adidahl/vibefortress-plugin
@@ -26,9 +26,17 @@ github:adidahl/vibefortress-plugin
 
 Vibefortress then shows under Plugins > Installed with two parts: its three skills (`/vibefortress`, `/vibefortress-start`, `/vibefortress-nudges`) and the local scanner. The scanner runs on the app's own runtime, so you do not need Node. Local scanner only: DeepSeek Harness cannot sign in to the hosted service yet. The app's package installer may ask before it installs a package that was published very recently.
 
+### Grok Build CLI (the terminal tool, `grok`)
+
+```
+grok plugin install adidahl/vibefortress-plugin#plugins/vibefortress --trust
+```
+
+This is grok's own command: it installs the plugin from this repository with its skills, helper agent, reminders and both servers. Then run `grok mcp login vibefortress` once: it opens your browser, you sign in with GitHub, and the terminal says the server is ready. The scanner runs on your computer and needs Node 20 or newer. It sits beside the Claude Code and Codex plugins: grok also shows what Claude Code installed, so a computer that already has the Claude Code plugin needs nothing more. `npx vibefortress` sets up Claude Code, Codex and grok in one run. To remove it: `grok plugin uninstall vibefortress`.
+
 ### Grok Build (the Cursor desktop app)
 
-In the app open **Customize**, then **Plugins**, click **Add** and choose **From GitHub Repository**. Paste this address, keep the scope on User and click **Import**:
+First link your Grok account to GitHub once: at the bottom of the app's sidebar, under Getting Started, click **Connect GitHub** and approve it (without it the import below adds nothing and shows no error). Then open **Customize**, then **Plugins**, click **Add** and choose **From GitHub Repository**. Paste this address, keep the scope on User and click **Import**:
 
 ```
 https://github.com/adidahl/vibefortress-plugin
@@ -64,7 +72,7 @@ This repository holds the plugin's instructions for the assistant (three skills 
 
 The plugin connects two servers: `vibefortress-local`, the scanner on your computer, and `vibefortress`, the hosted service at `https://www.vibefortress.com/mcp` that runs the deep scan. Your code stays on your computer: the local scanner sends the service file names, sizes, tool results with secrets masked, and package names and versions; Claude reads the code itself. You can turn either server off in `/mcp`.
 
-The scanner itself is the npm package [`vibefortress`](https://www.npmjs.com/package/vibefortress). The plugin starts it with `npx -y vibefortress@0.1.85 mcp`, always at this one exact version (in DeepSeek Harness the app installs that same version beside the plugin and starts it directly), and its hooks use a copy of the same version that is fetched once into the plugin's own data folder (`npm install --ignore-scripts`, no other packages). The package has no dependencies. Each release is signed, and the scanner checks its own files against that signature when it starts.
+The scanner itself is the npm package [`vibefortress`](https://www.npmjs.com/package/vibefortress). The plugin starts it with `npx -y vibefortress@0.1.88 mcp`, always at this one exact version (in DeepSeek Harness the app installs that same version beside the plugin and starts it directly), and its hooks use a copy of the same version that is fetched once into the plugin's own data folder (`npm install --ignore-scripts`, no other packages). The package has no dependencies. Each release is signed, and the scanner checks its own files against that signature when it starts.
 
 On first use the scanner downloads three open-source tools (gitleaks, OSV-Scanner, Opengrep) and checks each against a fixed SHA-256 value before running it.
 

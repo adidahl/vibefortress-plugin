@@ -7,7 +7,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "vibefortress@0.1.85",
+        "vibefortress@0.1.88",
         "mcp"
       ]
     }
