@@ -1,6 +1,6 @@
 {
   "name": "vibefortress",
-  "version": "0.1.88",
+  "version": "0.1.89",
   "description": "Security that keeps up with vibe coding: scans your project on your own machine, explains findings in plain language, and fixes them on a branch. Never blocks a commit or push.",
   "author": {
     "name": "Vibefortress"
@@ -28,7 +28,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "vibefortress@0.1.88",
+        "vibefortress@0.1.89",
         "mcp"
       ]
     }
