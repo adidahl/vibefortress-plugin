@@ -66,13 +66,15 @@ Then open a project and say **check my app**, or run `/vibefortress:start`.
 
 Run `npx vibefortress --client codex`. Setup registers this repository's Codex marketplace and installs the full plugin, including its three skills, advisory hooks and both MCP servers. It prints the sign-in command after verifying installation. Review and trust hooks in Codex, then start a new chat. The standalone public OpenAI directory listing is a different, restricted package.
 
+In a script, non-interactive `codex exec` refuses MCP tools such as Vibefortress unless you start it with `--approve-for-me` (interactive Codex asks before each tool instead); and when you ask for a hosted deep review that way, say in your prompt that uploading its metadata to Vibefortress is allowed, or the approval reviewer may refuse the upload.
+
 ## What this plugin contains, and what it downloads
 
 This repository holds the plugin's instructions for the assistant (three skills and two agents: one fixes findings on a branch, one reviews the findings of a deep scan independently), its hooks and its settings. It holds three short program files that you can read in a minute: `plugins/vibefortress/hooks/run.mjs` starts the hooks, and `dsh/skills.js` and `dsh/scanner.js` offer the skills and start the scanner in DeepSeek Harness. The scanner itself is not in this repository.
 
 The plugin connects two servers: `vibefortress-local`, the scanner on your computer, and `vibefortress`, the hosted service at `https://www.vibefortress.com/mcp` that runs the deep scan. Your code stays on your computer: the local scanner sends the service file names, sizes, tool results with secrets masked, and package names and versions; Claude reads the code itself. You can turn either server off in `/mcp`.
 
-The scanner itself is the npm package [`vibefortress`](https://www.npmjs.com/package/vibefortress). The plugin starts it with `npx -y vibefortress@0.1.89 mcp`, always at this one exact version (in DeepSeek Harness the app installs that same version beside the plugin and starts it directly), and its hooks use a copy of the same version that is fetched once into the plugin's own data folder (`npm install --ignore-scripts`, no other packages). The package has no dependencies. Each release is signed, and the scanner checks its own files against that signature when it starts.
+The scanner itself is the npm package [`vibefortress`](https://www.npmjs.com/package/vibefortress). The plugin starts it with `npx -y vibefortress@0.1.90 mcp`, always at this one exact version (in DeepSeek Harness the app installs that same version beside the plugin and starts it directly), and its hooks use a copy of the same version that is fetched once into the plugin's own data folder (`npm install --ignore-scripts`, no other packages). The package has no dependencies. Each release is signed, and the scanner checks its own files against that signature when it starts.
 
 On first use the scanner downloads three open-source tools (gitleaks, OSV-Scanner, Opengrep) and checks each against a fixed SHA-256 value before running it.
 

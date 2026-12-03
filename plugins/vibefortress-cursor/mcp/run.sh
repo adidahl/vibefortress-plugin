@@ -7,4 +7,4 @@ case "$0" in */*) vf_dir=${0%/*} ;; *) vf_dir=. ;; esac
 [ -r "$vf_dir/../launcher/node.sh" ] || fail 'The plugin is incomplete. Reinstall Vibefortress.'
 . "$vf_dir/../launcher/node.sh" >/dev/null 2>&1 || fail 'The plugin is incomplete. Reinstall Vibefortress.'
 vf_find_node npx >/dev/null 2>&1 || fail 'Vibefortress needs Node 20 or newer with npm. Install it from nodejs.org, Homebrew or nvm, then restart the app.'
-exec npx -y 'vibefortress@0.1.89' mcp
+exec npx -y 'vibefortress@0.1.90' mcp
