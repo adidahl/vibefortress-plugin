@@ -17,5 +17,5 @@ Turning the plugin off stops the scanner and removes the skills. Uninstall remov
 
 - Local scanner only. The hosted Vibefortress service (deeper review, dashboard) is not connected here, because DeepSeek Harness cannot sign in to it yet.
 - On first use the scanner downloads three open-source tools (gitleaks, OSV-Scanner, Opengrep) and checks each against a fixed SHA-256 value before running it.
-- What leaves your computer: the package names and exact versions of your project are looked up in the public OSV vulnerability database (osv.dev), and the downloads named above are fetched. Your code is not sent anywhere.
+- What leaves your computer: the package names and exact versions of your project are looked up in the public OSV vulnerability database (osv.dev), for some package files (a `requirements.txt`, for example) the OSV-Scanner also asks Google's open package service (api.deps.dev) which indirect packages they pull in (names and versions only), and the downloads named above are fetched. Your code is not sent anywhere.
 - Privacy: https://www.vibefortress.com/privacy

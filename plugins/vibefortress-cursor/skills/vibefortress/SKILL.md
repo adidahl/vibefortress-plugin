@@ -15,7 +15,8 @@ When the user asks about the project's Claude Code or Codex setup, call local_sc
 2. Say first that the code stays on this machine. Then present the result: the local grade, what was and was not checked, and at most five findings, most serious first. For each: what is wrong in one sentence, why it matters in one sentence, the file and line. Add the OWASP and CWE tags only if the user asks.
 3. If something did not finish (a check says FAILED or NOT CHECKED), say so plainly. Never call the project secure or safe because of a good grade: this check matches known patterns and cannot judge meaning. A deeper review reads the code for logic flaws.
 4. If more than five findings remain, offer the next five with `local_results` (offset). Never dump them all at once.
-5. End with one offer: "Want me to fix these?" Never fix anything without a yes.
+5. A finding titled "Malicious package" is a public report that a package version contained malicious code: say it first, plainly, even when other findings are listed. The computer and the build servers (CI) are to be treated as exposed and the secrets that were available when it was installed or run must be rotated; updating the package is not enough. Public lists report such packages hours after they appear, so a check cannot prevent an install and "no malicious package found" never means safe.
+6. End with one offer: "Want me to fix these?" Never fix anything without a yes.
 
 ## Which project (first run)
 If the user has not said which project, ask once: this folder, another folder on this computer, or a GitHub repository. For another folder, ask for the path. For a GitHub repository, say you will download a copy into `~/vibefortress-work` (outside their own projects), run `gh repo clone OWNER/NAME ~/vibefortress-work/NAME` only after they confirm (if `gh` is missing, tell them to install it from cli.github.com), then call `local_scan` with that folder. No account is needed for any of this.
